@@ -1,21 +1,22 @@
-# PerfRepo REST API
+# PerfRepo 2.x REST API
+_[origin [PerfRepo REST API 1.x](https://github.com/PerfCake/PerfRepo/wiki/REST-API)]_
 
-This artices describes raw REST API, for more convenient usage you can use PerfRepo Java client which is described on [[PerfRepo Java client Wiki page|PerfRepo Java client]].
+This article describes raw REST API, for more convenient usage you can use [PerfRepo Java client](https://github.com/PerfCake/PerfRepo/wiki/PerfRepo-Java-client) [OUTDATED for PerfRepo version 2.x].
 
-For purposes of automatization, PerfRepo comes with very simple REST API. This document should give you all necessary information for using it. First comes description of REST API URLs and it's object structure, second part describes usage of PerfRepo REST Java client, so Java users can jump straight to that and don't have to bother themselves with pure XML endpoints.
+For purposes of automatization, PerfRepo comes with very simple REST API. This document should give you all necessary information for using it.
 
 ## URL's
 
 Here comes a list of all REST URL's available in PerfRepo.
 
-* Test and metric related methods
+### Test and metric related methods
    * GET `/rest/test/uid/{testId}` - get test with all subobjects (by it's UID)
    * GET `/rest/test/id/{testId}` - get test with all subobjects
    * POST `/rest/test/create` - create a new test
    * POST `/rest/test/id/{testId}/addMetric` - add new metric to an existing test
    * DELETE `/rest/test/id/{testId}` - delete test and all subobjects
    * GET `/rest/metric/{metricId}` - get metric
-* Test execution related methods
+### Test execution related methods
    * GET `/rest/testExecution/{testExecutionId}` - get test execution with all subobjects
    * POST `/rest/testExecution/create` - create a new test execution
    * POST `/rest/testExecution/update/{testExecutionId}` - update existing test execution
@@ -24,16 +25,16 @@ Here comes a list of all REST URL's available in PerfRepo.
    * GET `/rest/testExecution/attachment/{attachmentId}` - get attachment
    * POST `/rest/testExecution/{testExecutionId}/addAttachment` - add new attachment to an existing test execution
    * POST `/rest/testExecution/search` - search for test executions
-* Reports related methods
+### Reports related methods
    * GET `/rest/report/id/{reportId}` - get report with all properties
    * POST `/rest/report/create` - create a new report
    * DELETE `/rest/report/id/{reportId}` - delete report and its properties
    * POST `/rest/report/id/{reportId}/addPermission` - add permission to report
    * POST `/rest/report/id/{reportId}/updatePermsission` - update permission of report
    * POST `/rest/report/id/{reportId}/deletePermission` - delete permission from report. You have to post the permission entity that you want to delete.
-* Info methods
+### Info methods
    * GET `/rest/info/version` - returns plain text version of PerfRepo deployed on server
-* Returned HTTP statuses
+### Returned HTTP statuses
    * GET methods, on success, return HTTP STATUS 200 (OK) with requested entity
    * POST methods, on success, return HTTP STATUS 201 (Created) with properly set Location header, returned entity contains id of newly created object
    * DELETE methods, on success, return HTTP STATUS 204 (No content)

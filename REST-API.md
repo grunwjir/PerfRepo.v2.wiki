@@ -7,15 +7,34 @@ For purposes of automatization, PerfRepo comes with very simple REST API. This d
 
 ## URL's
 
-Here comes a list of all REST URL's available in PerfRepo.
+Here comes a list of all REST URL's available in PerfRepo. **All URL addresses have prefix `/api/json`.**
 
-### Test and metric related methods
-   * GET `/rest/test/uid/{testId}` - get test with all subobjects (by it's UID)
-   * GET `/rest/test/id/{testId}` - get test with all subobjects
-   * POST `/rest/test/create` - create a new test
-   * POST `/rest/test/id/{testId}/addMetric` - add new metric to an existing test
-   * DELETE `/rest/test/id/{testId}` - delete test and all subobjects
-   * GET `/rest/metric/{metricId}` - get metric
+### Test related methods
+   * GET `/tests/{id}` - get a test with all subobjects
+   * GET `/tests/uid/{uid}` - get a test with all subobjects (by it's UID)
+   * POST `/tests` - create a new test
+   * PUT `/tests` - update a test
+   * DELETE `/tests/{id}` - delete a test and all subobjects 
+   * POST `/tests/search` - search for tests
+   * GET `/tests/search-criteria` - get last search criteria of tests search for logged user  
+   * POST `/tests/{id}/metric-addition` - add a metric to a test
+   * POST `/tests/{id}/metric-removal/{metricId}` - remove a metric from a test   
+   * POST `/tests/{id}/subscriber-addition` - subscribe logged user to test alerts
+   * POST `/tests/{id}/subscriber-removal` - unsubscribe logged user from test alerts
+   * GET `/tests/{id}/subscriber` - return true if logged user is alert's subscriber of the test
+   * GET `/tests/{id}/alerts` - get all defined alerts of a test
+
+### Metric related methods
+   * GET `/metrics/{id}` - get a metric
+   * GET `/metrics` - get all metrics
+   * PUT `/metrics` - update a metric
+
+### Alert related methods
+   * GET `/alerts/{id}` - get a alert
+   * POST `/alerts` - create a alert
+   * PUT `/alerts` - update a alert
+   * DELETE `/alerts/{id}` - remove a alert
+
 ### Test execution related methods
    * GET `/rest/testExecution/{testExecutionId}` - get test execution with all subobjects
    * POST `/rest/testExecution/create` - create a new test execution

@@ -36,14 +36,23 @@ Here comes a list of all REST URL's available in PerfRepo. **All URL addresses h
    * DELETE `/alerts/{id}` - remove a alert
 
 ### Test execution related methods
-   * GET `/rest/testExecution/{testExecutionId}` - get test execution with all subobjects
-   * POST `/rest/testExecution/create` - create a new test execution
-   * POST `/rest/testExecution/update/{testExecutionId}` - update existing test execution
-   * DELETE `/rest/testExecution/{testExecutionId}` - delete test execution and all subobjects
-   * POST `/rest/testExecution/addValue` - add value to existing test execution
-   * GET `/rest/testExecution/attachment/{attachmentId}` - get attachment
-   * POST `/rest/testExecution/{testExecutionId}/addAttachment` - add new attachment to an existing test execution
-   * POST `/rest/testExecution/search` - search for test executions
+   * GET `/test-executions/{id}` - get a test execution with all subobjects
+   * POST `/test-executions/search` - search for test executions
+   * GET `/test-executions/search-criteria` - get last search criteria of test executions search for logged user
+   * POST `/test-executions` - create a new test execution
+   * PUT `/test-executions` - update a test execution
+   * DELETE `/test-executions/{id}` - delete a test execution and all subobjects
+   * PUT `/test-executions/{id}/parameters` - set test execution parameters, the current parameters are removed
+   * POST `/test-executions/{id}/values` - add measured values to a test executions, the current values of the metric are preserved
+   * PUT `/test-executions/{id}/values` - set measured values to a test executions, the current values of the metric are removed
+   * GET `/test-executions/attachments/download/{attachmentId}/{hash}` - file attachment download
+   * POST `/test-executions/{id}/attachments/upload` - file attachment upload
+   * POST `/test-executions/mass-operation/tags-addition` - add tags to selected test executions
+   * POST `/test-executions/mass-operation/tags-removal` - remove tags from selected test executions
+   * POST `/test-executions/mass-operation/parameter-addition` - add execution parameter to selected test executions
+   * POST `/test-executions/mass-operation/parameter-removal` - remove execution parameter from selected test executions
+   * POST `/test-executions/mass-operation/test-execution-removal` - delete selected test executions
+
 ### Reports related methods
    * GET `/rest/report/id/{reportId}` - get report with all properties
    * POST `/rest/report/create` - create a new report
